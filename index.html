@@ -5,45 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bilingual Portfolio</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
-        header { background: #4CAF50; color: white; padding: 10px; text-align: center; }
-        .toggle { cursor: pointer; }
+        body { font-family: Arial, sans-serif; }
+        .hidden { display: none; }
+        .nav { margin-bottom: 20px; }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <span class="toggle" id="toggle-en">English</span> | 
-            <span class="toggle" id="toggle-es">Español</span>
-        </nav>
-    </header>
-    <main>
-        <section id="content-en">
-            <h1>Welcome to My Portfolio</h1>
-            <p>Hello! I'm Yovanna Morales, a web developer.</p>
-            <!-- Additional content goes here -->
+    <div class="nav">
+        <button id="toggle">Switch to Spanish</button>
+    </div>
+
+    <!-- English version -->
+    <div id="english">
+        <h1>Yovanna Morales - Portfolio</h1>
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>Web Development</li>
+                <li>JavaScript</li>
+                <li>HTML & CSS</li>
+            </ul>
         </section>
-        <section id="content-es" style="display:none;">
-            <h1>Bienvenido a Mi Portafolio</h1>
-            <p!Hola! Soy Yovanna Morales, desarrolladora web.</p>
-            <!-- Additional content goes here -->
+        <section id="experience">
+            <h2>Experience</h2>
+            <p>Developer at XYZ Company...</p>
         </section>
-    </main>
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <ul>
+                <li>Award for Best Developer 2025</li>
+            </ul>
+        </section>
+        <section id="tools">
+            <h2>Tools</h2>
+            <ul>
+                <li>VSCode</li>
+                <li>Git</li>
+            </ul>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Email: yovanna@example.com</p>
+        </section>
+    </div>
+
+    <!-- Spanish version -->
+    <div id="spanish" class="hidden">
+        <h1>Yovanna Morales - Portafolio</h1>
+        <section id="skills">
+            <h2>Habilidades</h2>
+            <ul>
+                <li>Desarrollo Web</li>
+                <li>JavaScript</li>
+                <li>HTML y CSS</li>
+            </ul>
+        </section>
+        <section id="experience">
+            <h2>Experiencia</h2>
+            <p>Desarrolladora en XYZ Company...</p>
+        </section>
+        <section id="achievements">
+            <h2>Logros</h2>
+            <ul>
+                <li>Premio a la Mejor Desarrolladora 2025</li>
+            </ul>
+        </section>
+        <section id="tools">
+            <h2>Herramientas</h2>
+            <ul>
+                <li>VSCode</li>
+                <li>Git</li>
+            </ul>
+        </section>
+        <section id="contact">
+            <h2>Contacto</h2>
+            <p>Correo electrónico: yovanna@example.com</p>
+        </section>
+    </div>
+
     <script>
-        const toggleEn = document.getElementById('toggle-en');
-        const toggleEs = document.getElementById('toggle-es');
-        const contentEn = document.getElementById('content-en');
-        const contentEs = document.getElementById('content-es');
+        const toggleButton = document.getElementById('toggle');
+        const englishDiv = document.getElementById('english');
+        const spanishDiv = document.getElementById('spanish');
 
-        toggleEn.onclick = function() {
-            contentEn.style.display = 'block';
-            contentEs.style.display = 'none';
-        }
-
-        toggleEs.onclick = function() {
-            contentEn.style.display = 'none';
-            contentEs.style.display = 'block';
-        }
+        toggleButton.addEventListener('click', () => {
+            englishDiv.classList.toggle('hidden');
+            spanishDiv.classList.toggle('hidden');
+            toggleButton.textContent = toggleButton.textContent === 'Switch to Spanish' ? 'Switch to English' : 'Switch to Spanish';
+        });
     </script>
 </body>
 </html>
